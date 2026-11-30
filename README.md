@@ -50,6 +50,8 @@ Configure one option on the server: Resend (`RESEND_API_KEY`, `ESTIMATE_TO_EMAIL
 
 Needs a Node.js host (for example Vercel), because the contact page and form run on the server. Set `NEXT_PUBLIC_SITE_URL` **before building**; otherwise canonical URLs, sitemap and Open Graph point to `localhost`.
 
+Production: https://marks-painting-home-improvements.vercel.app. The Vercel project is connected to this repository, so every push to `main` publishes.
+
 ## Before publishing: pending from the client
 
 - [ ] Confirm the phone number (203) 690-4901, then set `phone.confirmed: true`
