@@ -1,17 +1,28 @@
 import Link from "next/link";
 import { isDev, site, telHref } from "@/data/site";
 
+export { Logo } from "./Logo";
+
 export function Icon({ name, className = "" }: { name: string; className?: string }) {
   return <i className={`bi bi-${name}${className ? ` ${className}` : ""}`} aria-hidden="true" />;
 }
 
 export const estimateHref = (service?: string) => (service ? `/contact?service=${service}` : "/contact");
 
-export function EstimateButton({ service, className = "btn-primary" }: { service?: string; className?: string }) {
+export function EstimateButton({
+  service,
+  className = "btn-primary",
+  arrow,
+}: {
+  service?: string;
+  className?: string;
+  arrow?: boolean;
+}) {
   return (
     <Link href={estimateHref(service)} className={`btn ${className}`}>
       <Icon name="calendar-check" />
       Get a Free Estimate
+      {arrow && <Icon name="arrow-right" />}
     </Link>
   );
 }
@@ -67,24 +78,5 @@ export function DevNote({ children }: { children: React.ReactNode }) {
         <strong>Dev only:</strong> {children}
       </span>
     </p>
-  );
-}
-
-export function Logo() {
-  if (site.logo) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img className="logo-img" src={site.logo.src} width={site.logo.width} height={site.logo.height} alt={site.name} />
-    );
-  }
-  // Temporary text lockup until the original logo file is supplied.
-  return (
-    <span className="wordmark">
-      <Icon name="house-door" />
-      <span>
-        <strong>Mark’s</strong>
-        <small>Painting &amp; Home Improvements LLC</small>
-      </span>
-    </span>
   );
 }

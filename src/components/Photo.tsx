@@ -25,7 +25,9 @@ export function Photo({ photo, sizes, priority, icon = "house-door", className =
           alt={photo.alt}
           fill
           sizes={sizes}
-          {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+          // Priority images are preloaded. Background heroes sit under a dark overlay, so they compress further.
+          quality={className.includes("-bg") ? 75 : 90}
+          {...(priority ? { preload: true, fetchPriority: "high" as const } : {})}
         />
       </div>
     );

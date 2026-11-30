@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { site, telHref } from "@/data/site";
 import { Icon, Logo, estimateHref } from "./ui";
 
 export type NavLink = { label: string; href: string };
@@ -116,6 +117,9 @@ export function Header({ items }: { items: NavItem[] }) {
             <Icon name="calendar-check" />
             Get a Free Estimate
           </Link>
+          <a href={telHref} className="call-circle" aria-label={`Call ${site.phone.display}`}>
+            <Icon name="telephone-fill" />
+          </a>
           <button
             type="button"
             className="icon-btn menu-toggle"

@@ -56,7 +56,7 @@ export const services: Service[] = [
       { q: "What should I bring to the consultation?", a: "Photos of kitchens you like, a list of what frustrates you today, and any appliances you already plan to buy, with their measurements." },
     ],
     related: ["bathroom-remodeling", "carpentry", "interior-exterior-painting"],
-    photo: photo("Remodeled kitchen with island"),
+    photo: { src: "/images/folder/kitchen.jpg", alt: "Remodeled kitchen with island", width: 632, height: 456 },
     gallery: [],
   },
   {
@@ -84,7 +84,7 @@ export const services: Service[] = [
       { q: "What if there is damage behind the old tile?", a: "Hidden conditions can only be seen once surfaces are opened. Ask how they are documented and approved before extra work begins." },
     ],
     related: ["kitchen-remodeling", "basement-remodeling", "carpentry"],
-    photo: photo("Remodeled bathroom with glass shower"),
+    photo: { src: "/images/folder/bathroom.jpg", alt: "Remodeled bathroom with glass shower", width: 632, height: 416 },
     gallery: [],
   },
   {
@@ -112,7 +112,7 @@ export const services: Service[] = [
       { q: "Will I need permits?", a: "Finishing a basement often requires permits, and the rules depend on your town and the work involved. Confirm who handles them as part of your estimate." },
     ],
     related: ["bathroom-remodeling", "carpentry", "interior-exterior-painting"],
-    photo: photo("Finished basement family room"),
+    photo: { src: "/images/folder/basement.jpg", alt: "Finished basement family room", width: 632, height: 348 },
     gallery: [],
   },
   {
@@ -140,7 +140,7 @@ export const services: Service[] = [
       { q: "Do I need to move my furniture?", a: "Ask during the consultation what should be cleared beforehand and what will be moved or covered by the crew." },
     ],
     related: ["carpentry", "kitchen-remodeling", "basement-remodeling"],
-    photo: photo("Freshly painted interior wall"),
+    photo: { src: "/images/folder/painting.jpg", alt: "Freshly painted interior wall", width: 504, height: 232 },
     gallery: [],
   },
   {
@@ -168,7 +168,7 @@ export const services: Service[] = [
       { q: "Are small carpentry jobs accepted?", a: "Describe the job in the estimate form and you will hear back about whether it fits the current schedule." },
     ],
     related: ["interior-exterior-painting", "kitchen-remodeling", "basement-remodeling"],
-    photo: photo("Custom interior trim carpentry"),
+    photo: { src: "/images/folder/construction.jpg", alt: "Interior wood framing during a renovation", width: 508, height: 184 },
     gallery: [],
   },
 
@@ -192,7 +192,7 @@ export const services: Service[] = [
     ],
     faqs: [{ q: "Wood or composite?", a: "They differ in look, upkeep and cost. Compare samples before deciding." }],
     related: ["carpentry", "interior-exterior-painting"],
-    photo: photo("Backyard deck"),
+    photo: { src: "/images/folder/decks.jpg", alt: "Backyard deck", width: 468, height: 232 },
     gallery: [],
   },
   {
@@ -212,7 +212,7 @@ export const services: Service[] = [
     ],
     faqs: [{ q: "Repair or replace?", a: "It depends on the age of the roof and how widespread the damage is." }],
     related: ["siding"],
-    photo: photo("Residential roof"),
+    photo: { src: "/images/folder/roofing.jpg", alt: "Residential roof", width: 488, height: 232 },
     gallery: [],
   },
   {
@@ -232,7 +232,7 @@ export const services: Service[] = [
     ],
     faqs: [{ q: "Can a damaged section be matched?", a: "Matching depends on whether the existing profile and color are still available." }],
     related: ["roofing", "interior-exterior-painting"],
-    photo: photo("House siding"),
+    photo: { src: "/images/folder/siding.jpg", alt: "House siding", width: 504, height: 224 },
     gallery: [],
   },
   {
@@ -249,7 +249,7 @@ export const services: Service[] = [
     scope: [{ title: "Design", text: "Beds, edging, walls and planting." }],
     faqs: [{ q: "Can work be done in phases?", a: "Ask about phasing during the consultation." }],
     related: ["driveways", "decks"],
-    photo: photo("Landscaped front yard"),
+    photo: { src: "/images/folder/landscaping.jpg", alt: "Landscaped front yard", width: 468, height: 224 },
     gallery: [],
   },
   {
@@ -266,7 +266,7 @@ export const services: Service[] = [
     scope: [{ title: "Surface and base", text: "Material options, grading and drainage." }],
     faqs: [{ q: "Which surfaces are available?", a: "Confirm material options during the consultation." }],
     related: ["landscaping"],
-    photo: photo("Paver driveway"),
+    photo: { src: "/images/folder/driveways.jpg", alt: "Paver driveway", width: 488, height: 224 },
     gallery: [],
   },
   {

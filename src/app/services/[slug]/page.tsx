@@ -42,7 +42,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       <section className="section">
         <div className="container split">
-          <Photo photo={service.photo} sizes="(min-width: 860px) 50vw, 100vw" icon={service.icon} className="split-media wide" />
+          <Photo photo={service.photo} sizes="(min-width: 860px) 50vw, 100vw" priority icon={service.icon} className="split-media wide" />
           <div className="prose">
             <h2>Our approach</h2>
             {service.description.map((p) => (

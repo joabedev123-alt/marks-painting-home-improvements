@@ -1,18 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Inter } from "next/font/google";
 import Link from "next/link";
 import "./icons.css";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header, type NavItem, type NavLink } from "@/components/Header";
 import { Icon } from "@/components/ui";
-import { approvedReviews } from "@/data/reviews";
 import { publishedServices } from "@/data/services";
 import { site, telHref } from "@/data/site";
 import { JsonLd, businessJsonLd } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-head", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -29,9 +27,8 @@ export const viewport: Viewport = {
   themeColor: "#071C32",
 };
 
-// Reviews is listed only once there is approved content.
 const resources: NavLink[] = [
-  ...(approvedReviews.length > 0 ? [{ label: "Reviews", href: "/reviews" }] : []),
+  { label: "Reviews", href: "/reviews" },
   { label: "FAQ", href: "/faq" },
 ];
 
@@ -63,7 +60,7 @@ const footerLinks: NavLink[] = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-US" className={`${inter.variable} ${manrope.variable}`} data-scroll-behavior="smooth">
+    <html lang="en-US" className={inter.variable} data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="skip-link">
           Skip to content
@@ -73,13 +70,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer links={footerLinks} />
-        <nav className="mobile-bar" aria-label="Quick contact">
-          <a href={telHref} className="btn btn-outline">
+        <nav className="mobile-bar on-dark" aria-label="Quick contact">
+          <a href={telHref} className="btn btn-primary" aria-label={`Call ${site.phone.display}`}>
             <Icon name="telephone" />
-            Call
+            <span>
+              Call<span className="bar-number"> {site.phone.display}</span>
+            </span>
           </a>
-          <Link href="/contact" className="btn btn-primary">
-            <Icon name="calendar-check" />
+          <Link href="/contact" className="btn btn-outline">
             Free Estimate
           </Link>
         </nav>

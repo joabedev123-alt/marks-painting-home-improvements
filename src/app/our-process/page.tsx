@@ -32,6 +32,7 @@ export default function ProcessPage() {
                   <p>
                     <strong>What you can expect:</strong> {step.expect}
                   </p>
+                  <Photo photo={step.photo} sizes="(min-width: 860px) 360px, 80vw" className="timeline-photo" />
                 </div>
               </li>
             ))}

@@ -27,7 +27,7 @@ Environment: copy `.env.example` to `.env.local` and fill it in.
 | Projects | `src/data/projects.ts` |
 | Reviews | `src/data/reviews.ts` |
 | FAQ | `src/data/faq.ts` |
-| Hero/About/Process photos, process steps, principles | `src/data/content.ts` |
+| Home hero text, four-item band (`confirmed` switches each claim on), photos, process steps | `src/data/content.ts` |
 | Colors, spacing, typography | `src/app/globals.css` (`:root`) |
 
 Content changes need a new build and deploy.
@@ -74,6 +74,8 @@ Production: https://marks-painting-home-improvements.vercel.app. The Vercel proj
 
 ## Notes
 
+- Photos in `public/images/folder/` were cut from the folder screenshots and upscaled with Real-ESRGAN. They are illustrative, not completed projects. Replace them with original files when available.
+
 - Icons: `scripts/build-icons.mjs` generates `src/app/icons.css` with only the Bootstrap Icons used in `src/`. It runs before `dev` and `build`; restart `dev` after adding a new icon.
 - Bootstrap Icons has no `bi-stairs` or `bi-paint-roller`; basements use `bi-layers` and painting uses `bi-paint-bucket`.
-- The WhatsApp screenshots in the project root are design references only. They are not used by the site.
+- The WhatsApp screenshots in the project root are references and are not committed to Git.

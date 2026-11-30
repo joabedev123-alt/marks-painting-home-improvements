@@ -25,7 +25,7 @@ export default function AboutPage() {
 
       <section className="section">
         <div className="container split">
-          <Photo photo={pagePhotos.mark} sizes="(min-width: 860px) 50vw, 100vw" icon="person-check" className="split-media" />
+          <Photo photo={pagePhotos.mark} sizes="(min-width: 860px) 50vw, 100vw" icon="person-check" className="split-media wide" />
           <div className="prose">
             <h2>Meet Mark</h2>
             <p>

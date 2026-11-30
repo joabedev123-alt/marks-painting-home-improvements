@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 480" preserveAspectRatio="xMidYMid slice">
+  <!-- Illustrative kitchen elevation. Stands in until an approved renovation photo exists. -->
+  <rect width="430" height="480" fill="#2a3f5c"/>
+  <g fill="#3d567a">
+    <rect x="0" y="40" width="104" height="170"/>
+    <rect x="112" y="40" width="66" height="170"/>
+    <rect x="326" y="40" width="104" height="170"/>
+  </g>
+  <g fill="none" stroke="#1a2b45" stroke-width="3">
+    <rect x="12" y="52" width="80" height="146"/><rect x="122" y="52" width="46" height="146"/><rect x="338" y="52" width="80" height="146"/>
+  </g>
+  <path d="M226 20h44v140l46 52v18H180v-18l46-52z" fill="#6b7f9c"/>
+  <rect x="0" y="300" width="430" height="14" fill="#8a9ab1"/>
+  <rect x="160" y="268" width="176" height="32" fill="#10203a"/>
+  <rect x="160" y="314" width="176" height="166" fill="#546a8a"/>
+  <rect x="182" y="346" width="132" height="92" fill="#0b182c"/>
+  <rect x="178" y="328" width="140" height="6" fill="#a9b7ca"/>
+  <g fill="#34496a">
+    <rect x="0" y="314" width="152" height="166"/><rect x="344" y="314" width="86" height="166"/>
+  </g>
+  <g fill="none" stroke="#182843" stroke-width="3">
+    <rect x="10" y="326" width="62" height="140"/><rect x="82" y="326" width="60" height="140"/><rect x="354" y="326" width="66" height="140"/>
+  </g>
+</svg>

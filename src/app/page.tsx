@@ -1,7 +1,7 @@
 import { CtaSection, ProcessSteps, ProjectCard, ReviewList, ServiceCard } from "@/components/blocks";
 import { Photo } from "@/components/Photo";
 import { ArrowLink, CallButton, EstimateButton, Icon, SectionHead } from "@/components/ui";
-import { pagePhotos } from "@/data/content";
+import { hero, highlights, pagePhotos } from "@/data/content";
 import { visibleProjects } from "@/data/projects";
 import { approvedReviews } from "@/data/reviews";
 import { publishedServices } from "@/data/services";
@@ -25,15 +25,31 @@ export default function HomePage() {
         <Photo photo={pagePhotos.hero} sizes="100vw" priority className="hero-bg" />
         <div className="container hero-inner">
           <p className="eyebrow">
-            <Icon name="geo-alt" /> {site.location.city}, {site.location.regionName}
+            {site.location.city}, {site.location.regionName}
           </p>
-          <h1>Expert Remodeling &amp; Painting in Connecticut</h1>
-          <p className="lead">Kitchens, bathrooms, basements, painting and carpentry, planned carefully and finished with attention to detail.</p>
+          <h1>
+            <span className="hero-line">{hero.titleLead}</span> {hero.titleMiddle} <em>{hero.titleAccent}</em>
+          </h1>
+          <p className="lead">{hero.text}</p>
           <div className="actions">
-            <EstimateButton />
+            <EstimateButton arrow />
             <CallButton />
           </div>
         </div>
+      </section>
+
+      <section className="highlights on-dark" aria-label="Why choose us">
+        <ul className="container">
+          {highlights.map((h) => {
+            const item = h.confirmed ? h.claim : h.fallback;
+            return (
+              <li key={item.text}>
+                <Icon name={item.icon} />
+                <span>{item.text}</span>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section className="section">
@@ -51,22 +67,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {featuredProjects.length > 0 && (
-        <section className="section section-cool">
-          <div className="container">
-            <SectionHead eyebrow="Our work" title="Featured projects" action={<ArrowLink href="/projects">View Our Projects</ArrowLink>} />
-            <div className="grid grid-featured">
-              {featuredProjects.map((p) => (
-                <ProjectCard key={p.slug} project={p} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section className={`section${featuredProjects.length ? "" : " section-cool"}`}>
+      <section className="section section-cool">
         <div className="container split">
-          <Photo photo={pagePhotos.about} sizes="(min-width: 860px) 50vw, 100vw" icon="person-check" className="split-media" />
+          <Photo photo={pagePhotos.about} sizes="(min-width: 860px) 50vw, 100vw" icon="person-check" className="split-media wide" />
           <div>
             <p className="eyebrow">About us</p>
             <h2>Led by Mark, from the first visit to the final walkthrough</h2>
@@ -83,6 +86,19 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {featuredProjects.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <SectionHead eyebrow="Our work" title="Featured projects" action={<ArrowLink href="/projects">View Our Projects</ArrowLink>} />
+            <div className="grid grid-featured">
+              {featuredProjects.map((p) => (
+                <ProjectCard key={p.slug} project={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section section-navy on-dark">
         <div className="container">
