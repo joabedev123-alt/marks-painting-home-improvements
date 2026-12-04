@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "Get a Free Estimate",
-  "Request a free estimate for remodeling, painting or carpentry in Stratford and Connecticut.",
+  "Request a free estimate for remodeling, painting or carpentry anywhere in Connecticut.",
   "/contact",
 );
 
@@ -24,7 +24,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
     <>
       <PageHero
         title="Get a Free Estimate"
-        intro="Tell us about your home and the work you have in mind."
+        intro="Describe the work you want at your Connecticut home and leave your contact details."
         crumbs={[{ name: "Contact", href: "/contact" }]}
       />
       <section className="section section-cool">
@@ -51,7 +51,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                   </p>
                 )}
                 <CallButton className="btn-primary" />
-                <p>Have your ZIP code and a short description of the project ready.</p>
+                <p>Have your address and a short description of the project ready.</p>
               </div>
             )}
           </div>
@@ -78,9 +78,9 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
             </ul>
             <h3>Service area</h3>
             <p>
-              Based in {site.location.city} and serving Connecticut.
-              {site.serviceAreas.length > 0 && ` Towns we serve include ${site.serviceAreas.join(", ")}.`} Include your ZIP code so
-              we can confirm coverage.
+              Based in {site.location.city}. We serve homeowners throughout {site.serviceRegionOnly} only — no other states.
+              {site.serviceAreas.length > 0 && ` Towns we serve include ${site.serviceAreas.join(", ")}.`} Include your full address
+              so we can confirm coverage.
             </p>
             {!site.phone.confirmed && <DevNote>Confirm the phone number before publishing.</DevNote>}
           </aside>

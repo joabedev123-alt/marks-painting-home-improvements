@@ -7,7 +7,7 @@ export const site = {
   shortName: "Mark’s Painting & Home Improvements",
   tagline: "Your Vision. Our Craftsmanship.",
   description:
-    "Home remodeling, painting and carpentry for homeowners in Stratford, Connecticut. Request a free estimate.",
+    "Home remodeling, painting and carpentry for homeowners in Connecticut. Request a free estimate.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
 
   /** Set to true once the phone number and content are confirmed by the client. */
@@ -25,8 +25,9 @@ export const site = {
   email: null as string | null,
 
   location: { city: "Stratford", region: "CT", regionName: "Connecticut", country: "US" },
-  /** Add towns only after the client confirms them. */
+  /** Service is limited to Connecticut only. Add towns after the client confirms them. */
   serviceAreas: [] as string[],
+  serviceRegionOnly: "Connecticut" as const,
 
   /** A button is rendered only when `url` is filled with a confirmed link. */
   social: {

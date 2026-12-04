@@ -5,6 +5,8 @@ import { submitEstimate } from "@/app/contact/actions";
 import { site, telHref } from "@/data/site";
 import {
   OTHER_SERVICE,
+  SERVICE_STATE,
+  SERVICE_STATE_NAME,
   emptyValues,
   maxLength,
   readValues,
@@ -81,7 +83,9 @@ export function EstimateForm({
 
   return (
     <form ref={form} action={action} onSubmit={onSubmit} noValidate className="form">
-      <p className="form-hint">All fields are required except where noted. Give us a phone number, an email address or both.</p>
+      <p className="form-hint">
+        We serve homes in {SERVICE_STATE_NAME} only. Tell us what you want done and how to reach you.
+      </p>
 
       <div role="alert">{message && !pending && <p className="form-alert">{message}</p>}</div>
 
@@ -90,26 +94,54 @@ export function EstimateForm({
         <input {...field("name")} type="text" autoComplete="name" required />
         {error("name")}
       </div>
-      <div className="field">
-        <label htmlFor="phone">
-          Phone <span>(phone or email)</span>
-        </label>
-        <input {...field("phone")} type="tel" autoComplete="tel" inputMode="tel" />
-        {error("phone")}
+
+      <div className="field full">
+        <label htmlFor="address">Street address</label>
+        <input {...field("address")} type="text" autoComplete="street-address" required />
+        {error("address")}
       </div>
+
       <div className="field">
-        <label htmlFor="email">
-          Email <span>(phone or email)</span>
-        </label>
-        <input {...field("email")} type="email" autoComplete="email" />
-        {error("email")}
+        <label htmlFor="city">City</label>
+        <input {...field("city")} type="text" autoComplete="address-level2" required />
+        {error("city")}
       </div>
+
+      <div className="field">
+        <label htmlFor="state">State</label>
+        <input
+          id="state"
+          name="state"
+          type="text"
+          value={`${SERVICE_STATE} — ${SERVICE_STATE_NAME}`}
+          readOnly
+          aria-readonly="true"
+          aria-describedby="state-hint"
+        />
+        <p className="form-hint" id="state-hint">
+          {SERVICE_STATE_NAME} only
+        </p>
+      </div>
+
       <div className="field">
         <label htmlFor="zip">ZIP code</label>
         <input {...field("zip")} type="text" autoComplete="postal-code" inputMode="numeric" required />
         {error("zip")}
       </div>
+
       <div className="field">
+        <label htmlFor="phone">Phone number</label>
+        <input {...field("phone")} type="tel" autoComplete="tel" inputMode="tel" required />
+        {error("phone")}
+      </div>
+
+      <div className="field full">
+        <label htmlFor="email">Email</label>
+        <input {...field("email")} type="email" autoComplete="email" required />
+        {error("email")}
+      </div>
+
+      <div className="field full">
         <label htmlFor="service">Type of service</label>
         <select {...field("service")} required>
           <option value="">Select a service</option>
@@ -122,9 +154,15 @@ export function EstimateForm({
         </select>
         {error("service")}
       </div>
+
       <div className="field full">
-        <label htmlFor="description">Project description</label>
-        <textarea {...field("description")} rows={6} required />
+        <label htmlFor="description">What do you want done at your home?</label>
+        <textarea
+          {...field("description")}
+          rows={6}
+          required
+          placeholder="Describe the rooms, finishes, timeline or anything else that helps us understand the job."
+        />
         {error("description")}
       </div>
 

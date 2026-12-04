@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "Remodeling & Painting in Stratford, CT | Mark’s",
-  "Kitchen, bathroom and basement remodeling, painting and carpentry for Connecticut homeowners. Request a free estimate.",
+  "Kitchen, bathroom and basement remodeling, painting and carpentry for homeowners throughout Connecticut. Request a free estimate.",
   "/",
   true,
 );

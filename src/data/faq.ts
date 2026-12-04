@@ -4,7 +4,7 @@ export const faqs: Faq[] = [
   {
     status: "published",
     q: "How do I request a consultation?",
-    a: "Send the estimate form or call us. Tell us your ZIP code, the kind of work you have in mind and a short description. We then arrange a time to talk about your goals and look at the space.",
+    a: "Send the estimate form or call us. Tell us your Connecticut address, the kind of work you have in mind and a short description. We then arrange a time to talk about your goals and look at the space.",
   },
   {
     status: "published",

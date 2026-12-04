@@ -12,6 +12,10 @@ Save results as JPG in `public/images/`. These are illustrative images, not phot
 | `basement.jpg` | Basement Remodeling | 3:2 | Finished basement family room with recessed lighting, sofa, media wall, light plank flooring, staircase with white trim. |
 | `painting.jpg` | Interior & Exterior Painting | 3:2 | Room being painted: half-finished soft blue wall, paint roller in tray, wooden ladder, drop cloth, taped white trim. |
 | `carpentry.jpg` | Carpentry | 3:2 | Custom white built-in bookcases, wall paneling and crown molding in a living room, detail of precise joints. |
+| `tile.jpg` | Tile Installation | 3:2 | Bathroom tile layout with shower niche, stacked tile and spacers on a drop cloth. |
+| `drywall.jpg` | Drywall | 3:2 | Freshly taped drywall seams, mud pan and sanding block, paint-ready walls. |
+| `cabinets.jpg` | Cabinets | 3:2 | Newly installed white shaker kitchen cabinets with open drawers and brass hardware. |
+| `power-washing.jpg` | Power Washing | 3:2 | Pressure washing wet vinyl siding on a Connecticut house exterior. |
 | `about.jpg` | Home, About section | 4:5 | Carpenter’s workbench with a tape measure, level, pencil, trim samples and plans inside a home under renovation. |
 | `process.jpg` | Our Process | 3:2 | Table with floor plans, paint color swatches, tile and wood samples, and a tape measure by a window. |
 

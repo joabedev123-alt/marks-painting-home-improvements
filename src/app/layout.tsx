@@ -23,8 +23,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#071C32",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#071C32" },
+    { media: "(prefers-color-scheme: dark)", color: "#071C32" },
+  ],
 };
 
 const resources: NavLink[] = [

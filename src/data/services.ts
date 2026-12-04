@@ -28,8 +28,6 @@ export type Service = {
   gallery: Photo[];
 };
 
-const photo = (alt: string): Photo => ({ src: null, alt, width: 1600, height: 1067 });
-
 export const services: Service[] = [
   {
     slug: "kitchen-remodeling",
@@ -168,7 +166,7 @@ export const services: Service[] = [
       { q: "Are small carpentry jobs accepted?", a: "Describe the job in the estimate form and you will hear back about whether it fits the current schedule." },
     ],
     related: ["interior-exterior-painting", "kitchen-remodeling", "basement-remodeling"],
-    photo: { src: "/images/folder/construction.jpg", alt: "Interior wood framing during a renovation", width: 508, height: 184 },
+    photo: { src: "/images/folder/carpentry.jpg", alt: "Custom white built-in bookcases and crown molding", width: 1152, height: 864 },
     gallery: [],
   },
 
@@ -283,7 +281,7 @@ export const services: Service[] = [
     scope: [{ title: "Preparation and layout", text: "Substrate, pattern, grout and transitions." }],
     faqs: [{ q: "Can I supply my own tile?", a: "Confirm this before purchasing." }],
     related: ["bathroom-remodeling", "kitchen-remodeling"],
-    photo: photo("Tile installation"),
+    photo: { src: "/images/folder/tile.jpg", alt: "Tile installation with shower niche and floor layout", width: 1152, height: 864 },
     gallery: [],
   },
   {
@@ -300,7 +298,7 @@ export const services: Service[] = [
     scope: [{ title: "Install and repair", text: "Hanging, taping, patching and texture matching." }],
     faqs: [{ q: "Can a patch be made invisible?", a: "Results depend on the texture and paint; a full wall repaint may be advised." }],
     related: ["interior-exterior-painting", "basement-remodeling"],
-    photo: photo("Drywall finishing"),
+    photo: { src: "/images/folder/drywall.jpg", alt: "Drywall finishing with taped seams ready for paint", width: 1152, height: 864 },
     gallery: [],
   },
   {
@@ -317,7 +315,7 @@ export const services: Service[] = [
     scope: [{ title: "Options", text: "Installation, refinishing and hardware." }],
     faqs: [{ q: "Paint or replace?", a: "It depends on the condition of the boxes and doors." }],
     related: ["kitchen-remodeling", "carpentry"],
-    photo: photo("Kitchen cabinets"),
+    photo: { src: "/images/folder/cabinets.jpg", alt: "Newly installed white kitchen cabinets with open drawers", width: 1152, height: 864 },
     gallery: [],
   },
   {
@@ -334,7 +332,7 @@ export const services: Service[] = [
     scope: [{ title: "Surfaces", text: "Siding, decks, walkways and patios." }],
     faqs: [{ q: "How soon can painting follow?", a: "Surfaces need to dry fully; timing depends on material and weather." }],
     related: ["interior-exterior-painting"],
-    photo: photo("Power washing a house"),
+    photo: { src: "/images/folder/power-washing.jpg", alt: "Power washing wet siding on a Connecticut house", width: 1152, height: 864 },
     gallery: [],
   },
 ];

@@ -46,8 +46,8 @@ export function businessJsonLd() {
       addressCountry: site.location.country,
     },
     areaServed: [
-      { "@type": "State", name: site.location.regionName },
-      ...site.serviceAreas.map((name) => ({ "@type": "City", name })),
+      { "@type": "State", name: site.serviceRegionOnly },
+      ...site.serviceAreas.map((name) => ({ "@type": "City", name, containedInPlace: { "@type": "State", name: site.serviceRegionOnly } })),
     ],
     ...(site.phone.confirmed && { telephone: site.phone.e164 }),
     ...(site.email && { email: site.email }),

@@ -70,7 +70,8 @@ export function Footer({ links }: { links: NavLink[] }) {
             </li>
           </ul>
           <p className="footer-area">
-            Service area: {[...site.serviceAreas, site.serviceAreas.length ? site.location.regionName : `${site.location.city} and Connecticut`].join(", ")}.
+            Service area: {site.serviceRegionOnly} only
+            {site.serviceAreas.length > 0 ? ` (${site.serviceAreas.join(", ")})` : ` · based in ${site.location.city}`}.
           </p>
           {!site.phone.confirmed && <DevNote>Confirm the phone number before publishing.</DevNote>}
         </div>
