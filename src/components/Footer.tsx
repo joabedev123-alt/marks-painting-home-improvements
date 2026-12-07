@@ -66,7 +66,7 @@ export function Footer({ links }: { links: NavLink[] }) {
               </li>
             )}
             <li>
-              <Icon name="geo-alt" /> {site.location.city}, {site.location.regionName}
+              <Icon name="geo-alt" /> {site.locationLabel}
             </li>
           </ul>
           <p className="footer-area">

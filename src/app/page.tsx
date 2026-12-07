@@ -25,7 +25,7 @@ export default function HomePage() {
         <Photo photo={pagePhotos.hero} sizes="100vw" priority className="hero-bg" />
         <div className="container hero-inner">
           <p className="eyebrow">
-            {site.location.city}, {site.location.regionName}
+            {site.locationLabel}
           </p>
           <h1>
             <span className="hero-line">{hero.titleLead}</span> {hero.titleMiddle} <em>{hero.titleAccent}</em>

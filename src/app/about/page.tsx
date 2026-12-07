@@ -1,7 +1,7 @@
-import { CtaSection, PageHero } from "@/components/blocks";
+import { CtaSection } from "@/components/blocks";
 import { Photo } from "@/components/Photo";
-import { Icon, SectionHead } from "@/components/ui";
-import { aboutValues, pagePhotos, principles } from "@/data/content";
+import { Icon } from "@/components/ui";
+import { aboutValues } from "@/data/content";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
 
@@ -11,63 +11,69 @@ export const metadata = pageMeta(
   "/about",
 );
 
+const photos = [
+  { src: "/images/folder/project-kitchen-1.jpg", alt: "Remodeled kitchen with island and pendant lights", width: 1200, height: 800 },
+  { src: "/images/folder/project-bathroom-1.jpg", alt: "Bathroom with glass shower and soaking tub", width: 1200, height: 800 },
+  { src: "/images/folder/project-basement-1.jpg", alt: "Finished basement living room", width: 1200, height: 800 },
+];
+
 export default function AboutPage() {
+  const [intro, role, mission] = site.about.paragraphs;
   return (
     <>
-      <PageHero
-        title="About Our Company"
-        eyebrow={site.tagline}
-        intro="The right team for your remodeling and home improvement project."
-        crumbs={[{ name: "About", href: "/about" }]}
-      />
-
-      <section className="section">
-        <div className="container split">
-          <Photo photo={pagePhotos.mark} sizes="(min-width: 860px) 50vw, 100vw" icon="person-check" className="split-media wide" />
-          <div className="prose">
-            {site.about.paragraphs.map((p) => (
-              <p key={p.slice(0, 40)}>{p}</p>
-            ))}
-            <p className="signature">Mark</p>
-            <p className="lead">{site.about.signatureTitle}</p>
+      <section className="about-folder">
+        <div className="container">
+          <div className="about-sheet">
+            <h1 className="about-ribbon">About Our Company</h1>
+            <div className="about-body">
+              <div className="about-text">
+                <p>{intro}</p>
+                <p>
+                  As a <strong>General Contractor</strong> and a certified <strong>Project Manager</strong> through UMass
+                  Lowell University, {role.split("University, ")[1]}
+                </p>
+                <p>{mission}</p>
+                <div className="about-sign">
+                  <div>
+                    <span className="about-script">Mark</span>
+                    <p>
+                      <strong>Mark</strong>
+                      <br />
+                      General Contractor
+                      <br />
+                      Certified Project Manager
+                      <br />
+                      (UMass Lowell University)
+                    </p>
+                  </div>
+                  <div className="about-umass">
+                    <span className="about-umass-logo">UMASS</span>
+                    <span className="about-umass-sub">LOWELL</span>
+                    <p>
+                      Certified
+                      <br />
+                      Project Manager
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="about-photos">
+                {photos.map((p) => (
+                  <Photo key={p.src} photo={p} sizes="(min-width: 860px) 380px, 100vw" className="about-photo" />
+                ))}
+              </div>
+            </div>
+            <ul className="about-values">
+              {aboutValues.map((v) => (
+                <li key={v.title}>
+                  <Icon name={v.icon} />
+                  <span>{v.title}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
-
-      <section className="section section-navy on-dark">
-        <div className="container">
-          <ul className="highlights-inline">
-            {aboutValues.map((v) => (
-              <li key={v.title}>
-                <Icon name={v.icon} />
-                <span>{v.title}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section section-cool">
-        <div className="container">
-          <SectionHead
-            eyebrow="Why Choose Us?"
-            title="The right team for your remodeling and home improvement project."
-          />
-          <ul className="grid grid-2">
-            {principles.map((p) => (
-              <li key={p.title} className="feature feature-row">
-                <Icon name={p.icon} />
-                <div>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="banner-line">{site.slogans.integrity}</p>
-        </div>
-      </section>
-
       <CtaSection />
     </>
   );

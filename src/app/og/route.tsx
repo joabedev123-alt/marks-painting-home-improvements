@@ -22,7 +22,7 @@ export function GET() {
         <div style={{ display: "flex", fontSize: 68, lineHeight: 1.15, maxWidth: 940 }}>{site.name}</div>
         <div style={{ display: "flex", fontSize: 36, marginTop: 32, color: "#28C3EF" }}>{site.tagline}</div>
         <div style={{ display: "flex", fontSize: 28, marginTop: 20, color: "#C9D6E3" }}>
-          {site.location.city}, {site.location.regionName}
+          {site.locationLabel}
         </div>
       </div>
     ),

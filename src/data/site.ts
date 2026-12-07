@@ -34,6 +34,7 @@ export const site = {
   email: ((process.env.NEXT_PUBLIC_CONTACT_EMAIL || "").trim() ||
     "Markhomeimprovementandpainting@gmail.com") as string | null,
 
+  locationLabel: "Fairfield county, New Haven county, CT",
   location: { city: "Stratford", region: "CT", regionName: "Connecticut", country: "US" },
   serviceAreas: ["Stamford", "Fairfield", "Westport"] as string[],
   serviceRegionOnly: "Connecticut" as const,

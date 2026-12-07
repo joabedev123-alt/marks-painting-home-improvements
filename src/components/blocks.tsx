@@ -41,7 +41,7 @@ export function PageHero({
             ))}
           </ol>
         </nav>
-        <p className="eyebrow">{eyebrow ?? `${site.location.city}, ${site.location.regionName}`}</p>
+        <p className="eyebrow">{eyebrow ?? site.locationLabel}</p>
         <h1>{title}</h1>
         {intro && <p className="lead">{intro}</p>}
         {children}

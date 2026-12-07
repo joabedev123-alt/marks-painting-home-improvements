@@ -82,7 +82,7 @@ export const aboutValues = [
   { icon: "shield-check", title: "Quality Craftsmanship" },
   { icon: "calendar3", title: "Reliable Scheduling" },
   { icon: "chat-dots", title: "Clear Communication" },
-  { icon: "heart", title: "Respect for Your Home" },
+  { icon: "house-door", title: "Respect for Your Home" },
 ];
 
 export const principles = [

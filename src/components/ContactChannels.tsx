@@ -102,7 +102,7 @@ export function ContactChannels({
         <li>
           <Icon name="geo-alt" />
           <span>
-            {site.location.city}, {site.serviceRegionOnly}
+            {site.locationLabel}
           </span>
         </li>
         <li>
