@@ -1,59 +1,116 @@
 /**
  * Single source of truth for business information.
- * Anything with `confirmed: false` or `null` still depends on the client.
+ * Matched to the Mark’s Final Luxury Folder and mobile reference screenshots.
  */
 export const site = {
   name: "Mark’s Painting and Home Improvements LLC",
   shortName: "Mark’s Painting & Home Improvements",
   tagline: "Your Vision. Our Craftsmanship.",
+  sloganServing: "Serving Connecticut",
+  slogans: {
+    integrity: "Remodeling With Integrity, Quality, and Care",
+    results: "Quality Work. Happy Clients. Lasting Results.",
+    managed: "Your Project, Managed the Right Way.",
+    dream: "Let’s Build Your Dream Space Together.",
+    commitment: "Proudly Serving Our Clients with Excellence.",
+  },
   description:
-    "Home remodeling, painting and carpentry for homeowners in Connecticut. Request a free estimate.",
+    "Remodeling, painting, carpentry and complete home renovations for homeowners throughout Connecticut. Request a free estimate.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
 
-  /** Set to true once the phone number and content are confirmed by the client. */
   allowIndexing: false as boolean,
 
-  /** Drop the original logo in /public/images and set it here. */
   logo: null as null | { src: string; width: number; height: number },
 
   phone: {
     display: "(203) 690-4901",
     e164: "+12036904901",
-    /** TODO: CONFIRM WITH CLIENT BEFORE PUBLISHING. Taken from the reference layout. */
-    confirmed: false,
+    confirmed: true,
   },
-  email: null as string | null,
+  /**
+   * Business inbox shown on Contact and used by the Email / Text request buttons.
+   * Set NEXT_PUBLIC_CONTACT_EMAIL in the environment, or replace this value.
+   */
+  email: ((process.env.NEXT_PUBLIC_CONTACT_EMAIL || "").trim() ||
+    "Markhomeimprovementandpainting@gmail.com") as string | null,
 
   location: { city: "Stratford", region: "CT", regionName: "Connecticut", country: "US" },
-  /** Service is limited to Connecticut only. Add towns after the client confirms them. */
-  serviceAreas: [] as string[],
+  serviceAreas: ["Stamford", "Fairfield", "Westport"] as string[],
   serviceRegionOnly: "Connecticut" as const,
 
-  /** A button is rendered only when `url` is filled with a confirmed link. */
   social: {
-    instagram: { label: "Instagram", icon: "instagram", url: null as string | null, handle: "@marksfullremodelingandpainting" },
-    facebook: { label: "Facebook", icon: "facebook", url: null as string | null },
+    instagram: {
+      label: "Instagram",
+      icon: "instagram",
+      url: "https://www.instagram.com/marksfullremodelingandpainting/" as string | null,
+      handle: "@marksfullremodelingandpainting",
+    },
+    facebook: {
+      label: "Facebook",
+      icon: "facebook",
+      url: null as string | null,
+      handle: "Mark’s Home Improvements LLC",
+    },
     google: { label: "Google Business Profile", icon: "google", url: null as string | null },
   },
 
-  /** Each credential is shown on the About page only when `confirmed` is true. */
   credentials: [
     {
-      confirmed: false,
-      title: "Professional experience",
-      text: "More than 10 years of professional experience in general contracting, remodeling and residential improvements.",
+      confirmed: true,
+      title: "Experienced & Professional",
+      text: "Skilled, reliable, and detail-oriented team with over 10 years of experience in general contracting, home remodeling, and residential improvements.",
     },
     {
-      confirmed: false,
-      title: "Project management certification",
-      text: "Mark holds a project management certification from UMass Lowell.",
+      confirmed: true,
+      title: "Licensed & Insured",
+      text: "Your home and investment are fully protected. We are a fully licensed and insured LLC in Connecticut.",
     },
-    { confirmed: false, title: "Licensed", text: "Licensed in Connecticut. Add the registration or license number." },
-    { confirmed: false, title: "Insured", text: "Add the type of insurance coverage carried." },
+    {
+      confirmed: true,
+      title: "Project management certification",
+      text: "Mark is a General Contractor and a certified Project Manager through UMass Lowell University.",
+    },
+    {
+      confirmed: true,
+      title: "High-Quality Materials",
+      text: "We use trusted, durable, and long-lasting products.",
+    },
+  ],
+
+  about: {
+    paragraphs: [
+      "At Mark’s Painting and Home Improvements LLC, we bring over 10 years of experience in general contracting, home remodeling, and residential improvements.",
+      "As a General Contractor and a certified Project Manager through UMass Lowell University, I approach every project with meticulous planning, transparent communication, strong work ethics, and unwavering attention to detail.",
+      "Our mission is to deliver high-quality renovations that enhance the beauty, functionality, and value of your home, with a smooth and professional experience from start to finish.",
+    ],
+    signatureTitle: "Mark — General Contractor, Certified Project Manager (UMass Lowell University)",
+  },
+
+  whyChooseUs: [
+    { icon: "award", title: "Experienced & Professional", text: "Skilled, reliable, and detail-oriented team." },
+    { icon: "shield-check", title: "Licensed & Insured", text: "Your home and investment are fully protected." },
+    { icon: "layers", title: "High-Quality Materials", text: "We use trusted, durable, and long-lasting products." },
+    { icon: "calendar3", title: "On-Time & On-Budget", text: "A clear plan, transparent pricing, and consistent communication." },
+    { icon: "people", title: "Customer-Focused", text: "We listen, advise, and deliver results that exceed expectations." },
+  ],
+
+  valueBar: [
+    { icon: "gem", title: "Quality Craftsmanship" },
+    { icon: "shield-check", title: "Reliable & Insured" },
+    { icon: "calendar3", title: "On-Time & On-Budget" },
+    { icon: "people", title: "A Seamless Remodeling Experience" },
   ],
 
   credit: { label: "Produced with 💚 by CAMALY", url: "https://camaly.com.br/" },
 };
 
 export const telHref = `tel:${site.phone.e164}`;
+export const smsHref = (body?: string) => {
+  const base = `sms:${site.phone.e164}`;
+  return body ? `${base}?&body=${encodeURIComponent(body)}` : base;
+};
+export const mailHref = (subject: string, body: string) => {
+  const to = site.email || "";
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};
 export const isDev = process.env.NODE_ENV === "development";

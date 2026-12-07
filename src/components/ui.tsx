@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { isDev, site, telHref } from "@/data/site";
+import { isDev, site, smsHref, telHref } from "@/data/site";
 
 export { Logo } from "./Logo";
 
@@ -32,6 +32,24 @@ export function CallButton({ className = "btn-outline" }: { className?: string }
     <a href={telHref} className={`btn ${className}`}>
       <Icon name="telephone" />
       Call {site.phone.display}
+    </a>
+  );
+}
+
+export function TextButton({
+  className = "btn-outline",
+  serviceName,
+}: {
+  className?: string;
+  serviceName?: string;
+}) {
+  const body = serviceName
+    ? `Hi Mark’s Painting and Home Improvements — I’d like a free estimate for ${serviceName} in Connecticut.`
+    : "Hi Mark’s Painting and Home Improvements — I’d like a free estimate. My project is in Connecticut.";
+  return (
+    <a href={smsHref(body)} className={`btn ${className}`}>
+      <Icon name="chat-dots" />
+      Send Text Message
     </a>
   );
 }

@@ -17,8 +17,8 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        title="Our Services"
-        intro="Choose the kind of work you have in mind to see how we approach it and what to think about before your estimate."
+        title="Our Remodeling & Home Improvement Services"
+        intro="Complete solutions for your home, inside and out."
         crumbs={[{ name: "Services", href: "/services" }]}
       />
       {groups.map((group, i) => (

@@ -115,7 +115,7 @@ export const services: Service[] = [
   },
   {
     slug: "interior-exterior-painting",
-    name: "Interior & Exterior Painting",
+    name: "Painting Interior & Exterior",
     status: "published",
     featured: true,
     category: "finishes",
@@ -176,8 +176,8 @@ export const services: Service[] = [
   {
     slug: "decks",
     name: "Deck Design & Installation",
-    status: "draft",
-    featured: false,
+    status: "published",
+    featured: true,
     category: "exterior",
     icon: "bricks",
     summary: "Outdoor living space planned around your yard, access and maintenance preferences.",
@@ -196,8 +196,8 @@ export const services: Service[] = [
   {
     slug: "roofing",
     name: "Roofing Installation & Repair",
-    status: "draft",
-    featured: false,
+    status: "published",
+    featured: true,
     category: "exterior",
     icon: "house",
     summary: "Roof replacement and repair discussions based on the condition of your home.",
@@ -216,8 +216,8 @@ export const services: Service[] = [
   {
     slug: "siding",
     name: "Siding Installation & Repair",
-    status: "draft",
-    featured: false,
+    status: "published",
+    featured: true,
     category: "exterior",
     icon: "columns-gap",
     summary: "Repair or replace siding to protect the house and refresh its appearance.",
@@ -235,9 +235,9 @@ export const services: Service[] = [
   },
   {
     slug: "landscaping",
-    name: "Landscaping",
-    status: "draft",
-    featured: false,
+    name: "Landscaping Design & Installation",
+    status: "published",
+    featured: true,
     category: "exterior",
     icon: "tree",
     summary: "Planting beds, borders and outdoor features that complement the house.",
@@ -252,9 +252,9 @@ export const services: Service[] = [
   },
   {
     slug: "driveways",
-    name: "Driveway Installation & Repair",
-    status: "draft",
-    featured: false,
+    name: "Driveways Installation & Repairs",
+    status: "published",
+    featured: true,
     category: "exterior",
     icon: "signpost",
     summary: "Driveway surfaces repaired or installed with drainage in mind.",
@@ -270,7 +270,7 @@ export const services: Service[] = [
   {
     slug: "tile",
     name: "Tile Installation",
-    status: "draft",
+    status: "published",
     featured: false,
     category: "finishes",
     icon: "border-all",
@@ -287,7 +287,7 @@ export const services: Service[] = [
   {
     slug: "drywall",
     name: "Drywall",
-    status: "draft",
+    status: "published",
     featured: false,
     category: "finishes",
     icon: "layers",
@@ -304,7 +304,7 @@ export const services: Service[] = [
   {
     slug: "cabinets",
     name: "Cabinets",
-    status: "draft",
+    status: "published",
     featured: false,
     category: "finishes",
     icon: "door-closed",
@@ -321,7 +321,7 @@ export const services: Service[] = [
   {
     slug: "power-washing",
     name: "Power Washing",
-    status: "draft",
+    status: "published",
     featured: false,
     category: "exterior",
     icon: "water",

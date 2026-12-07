@@ -7,7 +7,7 @@ import { site } from "@/data/site";
 import type { Photo as PhotoData } from "@/data/types";
 import { JsonLd } from "@/lib/seo";
 import { Photo } from "./Photo";
-import { CallButton, EstimateButton, Icon } from "./ui";
+import { CallButton, EstimateButton, Icon, TextButton } from "./ui";
 
 export function PageHero({
   title,
@@ -155,7 +155,7 @@ export function FaqAccordion({ items, name }: { items: { q: string; a: string }[
 
 export function CtaSection({
   title = "Ready to Start Your Remodeling Project?",
-  text = "Tell us what you have in mind and request a free estimate.",
+  text = "Contact us today for a free consultation and detailed estimate.",
   service,
   tagline,
 }: {
@@ -173,6 +173,7 @@ export function CtaSection({
         <div className="actions">
           <EstimateButton service={service} />
           <CallButton />
+          <TextButton />
         </div>
       </div>
     </section>

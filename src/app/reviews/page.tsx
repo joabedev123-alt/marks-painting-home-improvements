@@ -1,16 +1,14 @@
 import { CtaSection, PageHero, ReviewList } from "@/components/blocks";
-import { DevNote, Icon } from "@/components/ui";
+import { Icon } from "@/components/ui";
 import { approvedReviews } from "@/data/reviews";
 import { site } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
 
-const hasReviews = approvedReviews.length > 0;
-
-export const metadata = {
-  ...pageMeta("Customer Reviews", "What homeowners say about working with Mark’s Painting and Home Improvements.", "/reviews"),
-  // Keep the page out of search results until there is approved content.
-  ...(!hasReviews && { robots: { index: false } }),
-};
+export const metadata = pageMeta(
+  "Customer Testimonials",
+  "What our clients say about working with Mark’s Painting and Home Improvements in Connecticut.",
+  "/reviews",
+);
 
 export default function ReviewsPage() {
   const google = site.social.google.url;
@@ -18,31 +16,26 @@ export default function ReviewsPage() {
   return (
     <>
       <PageHero
-        title="Customer Reviews"
-        intro={
-          hasReviews
-            ? "Feedback from homeowners, shared with their permission."
-            : "We are collecting permission to share client feedback here. Please check back soon."
-        }
+        title="Customer Testimonials"
+        intro="What Our Clients Say About Working With Us"
         crumbs={[{ name: "Reviews", href: "/reviews" }]}
       />
-      {(hasReviews || google) && (
-        <section className="section">
-          <div className="container">
-            {hasReviews && <ReviewList reviews={approvedReviews} />}
-            {google && (
-              <p className="center">
-                <a className="btn btn-dark" href={google} target="_blank" rel="noopener noreferrer">
-                  <Icon name="google" /> Read our Google reviews
-                </a>
-              </p>
-            )}
-          </div>
-        </section>
-      )}
-      <div className="container">
-        <DevNote>Candidate quotes are in src/data/reviews.ts. Set status to “approved” after verifying each one.</DevNote>
-      </div>
+      <section className="section">
+        <div className="container">
+          <ReviewList reviews={approvedReviews} />
+          <p className="google-reviews-note">
+            <Icon name="google" /> Check Our Google Reviews and See Why Homeowners Trust Mark’s.
+          </p>
+          {google && (
+            <p className="center">
+              <a className="btn btn-dark" href={google} target="_blank" rel="noopener noreferrer">
+                <Icon name="google" /> Read our Google reviews
+              </a>
+            </p>
+          )}
+          <p className="banner-line">{site.slogans.results}</p>
+        </div>
+      </section>
       <CtaSection />
     </>
   );

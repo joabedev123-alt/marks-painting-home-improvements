@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Header, type NavItem, type NavLink } from "@/components/Header";
 import { Icon } from "@/components/ui";
 import { publishedServices } from "@/data/services";
-import { site, telHref } from "@/data/site";
+import { site, smsHref, telHref } from "@/data/site";
 import { JsonLd, businessJsonLd } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -74,15 +74,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer links={footerLinks} />
-        <nav className="mobile-bar on-dark" aria-label="Quick contact">
+        <nav className="mobile-bar on-dark mobile-bar-3" aria-label="Quick contact">
           <a href={telHref} className="btn btn-primary" aria-label={`Call ${site.phone.display}`}>
             <Icon name="telephone" />
             <span>
               Call<span className="bar-number"> {site.phone.display}</span>
             </span>
           </a>
+          <a
+            href={smsHref("Hi Mark’s Painting and Home Improvements — I’d like a free estimate. My project is in Connecticut.")}
+            className="btn btn-outline"
+          >
+            <Icon name="chat-dots" />
+            Text
+          </a>
           <Link href="/contact" className="btn btn-outline">
-            Free Estimate
+            Email / Estimate
           </Link>
         </nav>
         <JsonLd data={businessJsonLd()} />

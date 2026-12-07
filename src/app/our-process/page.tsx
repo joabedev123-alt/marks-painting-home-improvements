@@ -15,7 +15,7 @@ export default function ProcessPage() {
     <>
       <PageHero
         title="Our Remodeling Process"
-        intro="A simple, clear process from start to finish, so you know what happens next."
+        intro="A Simple, Clear Process From Start to Finish."
         crumbs={[{ name: "Our Process", href: "/our-process" }]}
       />
       <section className="section">
@@ -29,9 +29,6 @@ export default function ProcessPage() {
                     <Icon name={step.icon} /> {step.title}
                   </h2>
                   <p>{step.short}</p>
-                  <p>
-                    <strong>What you can expect:</strong> {step.expect}
-                  </p>
                   <Photo photo={step.photo} sizes="(min-width: 860px) 360px, 80vw" className="timeline-photo" />
                 </div>
               </li>
@@ -40,7 +37,7 @@ export default function ProcessPage() {
           <Photo photo={pagePhotos.process} sizes="(min-width: 860px) 40vw, 100vw" icon="clipboard-check" className="split-media sticky" />
         </div>
       </section>
-      <CtaSection title="Start with a consultation" text="Step one is a conversation about your goals." />
+      <CtaSection title="Start with a consultation" text="Your Project, Managed the Right Way." />
     </>
   );
 }
