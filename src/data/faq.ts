@@ -1,4 +1,12 @@
-export type Faq = { status: "published" | "pending"; q: string; a: string };
+export type Faq = {
+  status: "published" | "pending";
+  q: string;
+  a: string;
+  /** Shown as cards under the answer (payment schedule). */
+  phases?: { pct: string; label: string }[];
+  /** Shown as a note under the answer. */
+  note?: string;
+};
 
 /** Exact FAQ copy from the Mark’s Final Luxury Folder. */
 export const faqs: Faq[] = [
@@ -30,12 +38,18 @@ export const faqs: Faq[] = [
   {
     status: "published",
     q: "How is payment handled?",
-    a: "We use a simple, 3-phase payment schedule: 30% initial deposit, 35% progress payment at midpoint, and 35% final payment after the walkthrough.",
+    a: "We use a simple, 3-phase payment schedule:",
+    phases: [
+      { pct: "30%", label: "Initial Deposit to Start" },
+      { pct: "35%", label: "Progress Payment at Midpoint" },
+      { pct: "35%", label: "Final Payment After the Walkthrough" },
+    ],
   },
   {
     status: "published",
     q: "Do you offer a warranty?",
-    a: "Yes. We stand behind our work with a workmanship warranty for your peace of mind. Warranty coverage is typically 6 months to 1 year, by project scope.",
+    a: "Yes. We stand behind our work with a workmanship warranty for your peace of mind.",
+    note: "Warranty: 6 months to 1 year, by project scope.",
   },
 ];
 

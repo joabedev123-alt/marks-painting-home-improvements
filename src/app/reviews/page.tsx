@@ -23,17 +23,30 @@ export default function ReviewsPage() {
       <section className="section">
         <div className="container">
           <ReviewList reviews={approvedReviews} />
-          <p className="google-reviews-note">
-            <Icon name="google" /> Check Our Google Reviews and See Why Homeowners Trust Mark’s.
+
+          <div className="google-reviews-block">
+            <Icon name="google" />
+            <div>
+              <p className="google-stars" aria-label="5 star rating">
+                ★★★★★
+              </p>
+              <p>
+                Check Our Google Reviews and See Why Homeowners Trust Mark’s.
+                {google && (
+                  <>
+                    {" "}
+                    <a href={google} target="_blank" rel="noopener noreferrer">
+                      Open Google reviews
+                    </a>
+                  </>
+                )}
+              </p>
+            </div>
+          </div>
+
+          <p className="banner-line">
+            <Icon name="house-door" /> {site.slogans.results}
           </p>
-          {google && (
-            <p className="center">
-              <a className="btn btn-dark" href={google} target="_blank" rel="noopener noreferrer">
-                <Icon name="google" /> Read our Google reviews
-              </a>
-            </p>
-          )}
-          <p className="banner-line">{site.slogans.results}</p>
         </div>
       </section>
       <CtaSection />
