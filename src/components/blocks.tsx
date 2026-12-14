@@ -6,6 +6,7 @@ import type { Service } from "@/data/services";
 import { site } from "@/data/site";
 import type { Photo as PhotoData } from "@/data/types";
 import { JsonLd } from "@/lib/seo";
+import { GoogleStars } from "./GoogleReviews";
 import { Photo } from "./Photo";
 import { CallButton, EstimateButton, Icon, TextButton } from "./ui";
 
@@ -122,7 +123,7 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
     <ul className="grid grid-3">
       {reviews.map((r) => (
         <li key={`${r.name}-${r.quote.slice(0, 20)}`} className="review">
-          <Icon name="quote" />
+          <GoogleStars label={`5 stars from ${r.name}`} />
           <blockquote>
             <p>{r.quote}</p>
           </blockquote>

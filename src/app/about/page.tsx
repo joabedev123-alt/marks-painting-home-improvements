@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CtaSection } from "@/components/blocks";
 import { Photo } from "@/components/Photo";
 import { Icon } from "@/components/ui";
@@ -47,13 +48,22 @@ export default function AboutPage() {
                     </p>
                   </div>
                   <div className="about-umass">
-                    <span className="about-umass-logo">UMASS</span>
-                    <span className="about-umass-sub">LOWELL</span>
-                    <p>
-                      Certified
-                      <br />
-                      Project Manager
-                    </p>
+                    <Image
+                      src="/images/umass-lowell.png"
+                      alt="UMass Lowell"
+                      width={122}
+                      height={147}
+                      className="about-umass-mark"
+                    />
+                    <div>
+                      <span className="about-umass-logo">UMASS</span>
+                      <span className="about-umass-sub">LOWELL</span>
+                      <p>
+                        Certified
+                        <br />
+                        Project Manager
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>

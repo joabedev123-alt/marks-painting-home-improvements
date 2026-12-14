@@ -2,8 +2,8 @@ export type Faq = {
   status: "published" | "pending";
   q: string;
   a: string;
-  /** Shown as cards under the answer (payment schedule). */
-  phases?: { pct: string; label: string }[];
+  /** Shown as buttons under the answer (payment schedule). */
+  phases?: { pct: string; label: string; href: string }[];
   /** Shown as a note under the answer. */
   note?: string;
 };
@@ -40,9 +40,9 @@ export const faqs: Faq[] = [
     q: "How is payment handled?",
     a: "We use a simple, 3-phase payment schedule:",
     phases: [
-      { pct: "30%", label: "Initial Deposit to Start" },
-      { pct: "35%", label: "Progress Payment at Midpoint" },
-      { pct: "35%", label: "Final Payment After the Walkthrough" },
+      { pct: "30%", label: "Initial Deposit to Start", href: "/payment/initial-deposit" },
+      { pct: "35%", label: "Progress Payment at Midpoint", href: "/payment/progress-payment" },
+      { pct: "35%", label: "Final Payment After the Walkthrough", href: "/payment/final-payment" },
     ],
   },
   {

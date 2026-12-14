@@ -65,14 +65,25 @@ export function Footer({ links }: { links: NavLink[] }) {
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
             )}
+            {site.social.instagram.url && (
+              <li>
+                <a href={site.social.instagram.url} target="_blank" rel="noopener noreferrer">
+                  <Icon name="instagram" /> {site.social.instagram.handle}
+                </a>
+              </li>
+            )}
+            {site.social.facebook.url && (
+              <li>
+                <a href={site.social.facebook.url} target="_blank" rel="noopener noreferrer">
+                  <Icon name="facebook" /> {site.social.facebook.handle}
+                </a>
+              </li>
+            )}
             <li>
               <Icon name="geo-alt" /> {site.locationLabel}
             </li>
           </ul>
-          <p className="footer-area">
-            Service area: {site.serviceRegionOnly} only
-            {site.serviceAreas.length > 0 ? ` (${site.serviceAreas.join(", ")})` : ` · based in ${site.location.city}`}.
-          </p>
+          <p className="footer-area">Service area: {site.serviceRegionOnly}.</p>
           {!site.phone.confirmed && <DevNote>Confirm the phone number before publishing.</DevNote>}
         </div>
       </div>

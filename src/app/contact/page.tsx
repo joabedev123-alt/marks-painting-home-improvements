@@ -76,10 +76,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               <span>{site.slogans.commitment}</span>
             </p>
             <h3>Service area</h3>
-            <p>
-              Based in {site.location.city}. We serve homeowners throughout {site.serviceRegionOnly} only
-              {site.serviceAreas.length > 0 ? `, including ${site.serviceAreas.join(", ")}` : ""}.
-            </p>
+            <p>We serve homeowners throughout {site.serviceRegionOnly}.</p>
             <p className="banner-line">{site.slogans.dream}</p>
           </aside>
         </div>

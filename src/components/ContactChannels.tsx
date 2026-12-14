@@ -85,7 +85,12 @@ export function ContactChannels({
         ) : (
           <p className="form-hint">Add the business email in site settings to enable this button.</p>
         )}
-        {site.email && <p className="form-hint">Opens your email app with {site.email} and the service already filled in.</p>}
+        {site.email && (
+          <p className="form-hint">
+            Opens your email app with{" "}
+            <a href={`mailto:${site.email}`}>{site.email}</a> and the service already filled in.
+          </p>
+        )}
       </div>
 
       <ul className="contact-facts">
@@ -105,14 +110,22 @@ export function ContactChannels({
             {site.locationLabel}
           </span>
         </li>
-        <li>
-          <Icon name="instagram" />
-          <span>{site.social.instagram.handle}</span>
-        </li>
-        <li>
-          <Icon name="facebook" />
-          <span>{site.social.facebook.handle}</span>
-        </li>
+        {site.social.instagram.url && (
+          <li>
+            <Icon name="instagram" />
+            <a href={site.social.instagram.url} target="_blank" rel="noopener noreferrer">
+              {site.social.instagram.handle}
+            </a>
+          </li>
+        )}
+        {site.social.facebook.url && (
+          <li>
+            <Icon name="facebook" />
+            <a href={site.social.facebook.url} target="_blank" rel="noopener noreferrer">
+              {site.social.facebook.handle}
+            </a>
+          </li>
+        )}
       </ul>
     </div>
   );

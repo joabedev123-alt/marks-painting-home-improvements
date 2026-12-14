@@ -36,7 +36,7 @@ export const site = {
 
   locationLabel: "Fairfield county, New Haven county, CT",
   location: { city: "Stratford", region: "CT", regionName: "Connecticut", country: "US" },
-  serviceAreas: ["Stamford", "Fairfield", "Westport"] as string[],
+  serviceAreas: [] as string[],
   serviceRegionOnly: "Connecticut" as const,
 
   social: {
@@ -49,10 +49,14 @@ export const site = {
     facebook: {
       label: "Facebook",
       icon: "facebook",
-      url: null as string | null,
+      url: "https://www.facebook.com/search/pages/?q=Mark%27s%20Home%20Improvements%20LLC" as string | null,
       handle: "Mark’s Home Improvements LLC",
     },
-    google: { label: "Google Business Profile", icon: "google", url: null as string | null },
+    google: {
+      label: "Google Business Profile",
+      icon: "google",
+      url: "https://www.google.com/search?q=Mark%27s+Painting+and+Home+Improvements+LLC+Connecticut+reviews" as string | null,
+    },
   },
 
   credentials: [

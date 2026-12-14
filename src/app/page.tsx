@@ -1,4 +1,5 @@
 import { CtaSection, ProcessSteps, ProjectCard, ReviewList, ServiceCard } from "@/components/blocks";
+import { GoogleReviewsBadge } from "@/components/GoogleReviews";
 import { Photo } from "@/components/Photo";
 import { ArrowLink, CallButton, EstimateButton, Icon, SectionHead, TextButton } from "@/components/ui";
 import { hero, highlights, pagePhotos } from "@/data/content";
@@ -121,6 +122,7 @@ export default function HomePage() {
               title="What Our Clients Say About Working With Us"
               action={<ArrowLink href="/reviews">Read all reviews</ArrowLink>}
             />
+            <GoogleReviewsBadge href={site.social.google.url} />
             <ReviewList reviews={approvedReviews.slice(0, 3)} />
             <p className="banner-line">{site.slogans.results}</p>
           </div>

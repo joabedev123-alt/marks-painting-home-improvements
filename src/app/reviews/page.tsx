@@ -1,4 +1,5 @@
 import { CtaSection, PageHero, ReviewList } from "@/components/blocks";
+import { GoogleReviewsBadge } from "@/components/GoogleReviews";
 import { Icon } from "@/components/ui";
 import { approvedReviews } from "@/data/reviews";
 import { site } from "@/data/site";
@@ -22,28 +23,8 @@ export default function ReviewsPage() {
       />
       <section className="section">
         <div className="container">
+          <GoogleReviewsBadge href={google} />
           <ReviewList reviews={approvedReviews} />
-
-          <div className="google-reviews-block">
-            <Icon name="google" />
-            <div>
-              <p className="google-stars" aria-label="5 star rating">
-                ★★★★★
-              </p>
-              <p>
-                Check Our Google Reviews and See Why Homeowners Trust Mark’s.
-                {google && (
-                  <>
-                    {" "}
-                    <a href={google} target="_blank" rel="noopener noreferrer">
-                      Open Google reviews
-                    </a>
-                  </>
-                )}
-              </p>
-            </div>
-          </div>
-
           <p className="banner-line">
             <Icon name="house-door" /> {site.slogans.results}
           </p>

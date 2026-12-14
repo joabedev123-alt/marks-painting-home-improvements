@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CtaSection, PageHero } from "@/components/blocks";
 import { publishedFaqs } from "@/data/faq";
 import { pageMeta } from "@/lib/seo";
@@ -33,9 +34,11 @@ export default function FaqPage() {
                     {f.phases && (
                       <ol className="qa-phases" aria-label="Payment schedule">
                         {f.phases.map((ph, i) => (
-                          <li key={ph.pct + ph.label} className={`phase phase-${i + 1}`}>
-                            <strong>{ph.pct}</strong>
-                            <span>{ph.label}</span>
+                          <li key={ph.href} className={`phase phase-${i + 1}`}>
+                            <Link href={ph.href} className="phase-btn">
+                              <strong>{ph.pct}</strong>
+                              <span>{ph.label}</span>
+                            </Link>
                           </li>
                         ))}
                       </ol>
