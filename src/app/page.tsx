@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CtaSection, ProcessSteps, ProjectCard, ReviewList, ServiceCard } from "@/components/blocks";
 import { GoogleReviewsBadge } from "@/components/GoogleReviews";
 import { Photo } from "@/components/Photo";
@@ -77,13 +78,47 @@ export default function HomePage() {
             <h2>Over 10 years of experience in remodeling and home improvements</h2>
             <p className="lead">{site.about.paragraphs[0]}</p>
             <p>{site.about.paragraphs[1]}</p>
-            <ul className="checks">
-              {site.whyChooseUs.slice(0, 3).map((item) => (
-                <li key={item.title}>
-                  <Icon name={item.icon} /> {item.title}
-                </li>
-              ))}
-            </ul>
+            <div className="about-home-proof">
+              <ul className="checks">
+                {site.whyChooseUs.slice(0, 3).map((item) => (
+                  <li key={item.title}>
+                    <Icon name={item.icon} /> {item.title}
+                  </li>
+                ))}
+              </ul>
+              <div className="about-sign about-sign-home">
+                <div>
+                  <span className="about-script">Mark</span>
+                  <p>
+                    <strong>Mark</strong>
+                    <br />
+                    General Contractor
+                    <br />
+                    Certified Project Manager
+                    <br />
+                    (UMass Lowell University)
+                  </p>
+                </div>
+                <div className="about-umass">
+                  <Image
+                    src="/images/umass-lowell.png"
+                    alt="UMass Lowell"
+                    width={122}
+                    height={147}
+                    className="about-umass-mark"
+                  />
+                  <div>
+                    <span className="about-umass-logo">UMASS</span>
+                    <span className="about-umass-sub">LOWELL</span>
+                    <p>
+                      Certified
+                      <br />
+                      Project Manager
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
             <ArrowLink href="/about">Get to know us</ArrowLink>
           </div>
         </div>
